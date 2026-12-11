@@ -105,7 +105,7 @@ section[id]{scroll-margin-top:20px}
 <div class="stack stack-a">A</div><div class="stack stack-b">B</div><div class="stack stack-c">C</div>
 <div class="scene-floor"></div>
 </div>
-<button class="motion-toggle" type="button" aria-controls="hero-media" hidden>Pause animation</button>
+
 </div></div>
 </section>
 <section class="about" id="about" aria-labelledby="about-title"><div class="wrap split">
@@ -168,13 +168,7 @@ new ResizeObserver(() => {
   clearTimeout(facebookResizeTimer);
   facebookResizeTimer = setTimeout(fitFacebook, 250);
 }).observe(facebookShell);
-const motionButton = document.querySelector('.motion-toggle');
-const heroMedia = document.querySelector('#hero-media');
-motionButton.hidden = false;
-motionButton.addEventListener('click', () => {
-  const paused = heroMedia.classList.toggle('paused');
-  motionButton.textContent = paused ? 'Play animation' : 'Pause animation';
-});
+
 document.querySelector('#enquiry-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const fields = new FormData(event.currentTarget);
