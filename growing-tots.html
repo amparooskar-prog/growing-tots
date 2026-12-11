@@ -49,6 +49,13 @@ form button{cursor:pointer;font:inherit;justify-self:start}
 footer .wrap{padding-bottom:78px}
 @media(max-width:760px){.hero-layout{min-height:auto;grid-template-columns:1fr;gap:26px;padding-block:34px}.hero h1{font-size:clamp(3rem,11vw,5rem)}.hero-media{aspect-ratio:1.49}.nav .about-link{display:none}}
 @media(prefers-reduced-motion:reduce){.hero-media img{animation:none}.hero-media img+img,.motion-toggle{display:none}}
+
+.split>*{min-width:0}
+.learning li p{font-size:1rem;font-weight:400;margin-top:7px}
+.facebook-shell{width:min(100%,500px);justify-self:center;overflow:hidden;border-radius:16px;background:white;box-shadow:0 10px 30px #172e2a16}
+.facebook-panel{border-radius:0;width:100%;display:block}
+section[id]{scroll-margin-top:20px}
+@media(max-width:760px){.updates .split{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -77,18 +84,18 @@ footer .wrap{padding-bottom:78px}
 </div></section>
 <section class="programs wrap" id="programs" aria-labelledby="program-title">
 <header><p class="label">Programs</p><h2 id="program-title">Find your fit.</h2></header>
-<article class="program"><span class="tile" aria-hidden="true">✦</span><h3>Flexible playschool</h3><p>Choose a half-day or full-day program with activities suited to your child’s stage of development.</p></article>
-<article class="program"><span class="tile" aria-hidden="true">●</span><h3>Daycare</h3><p>Ask the team about daycare availability and which schedule fits your family’s routine.</p></article>
+<article class="program"><span class="tile" aria-hidden="true">✦</span><h3>Flexible playschool</h3><p>Choose a half-day or full-day program with activities suited to your child’s stage of development. Through stories, creative activities and shared play, children have opportunities to explore new ideas, express themselves and practice getting along with others. Ask us about the current age groups and available schedules.</p></article>
+<article class="program"><span class="tile" aria-hidden="true">●</span><h3>Daycare</h3><p>Finding care that fits your family starts with a conversation. Tell us the days and hours you need, and ask about daycare availability, daily routines and what to bring. A visit gives you an opportunity to meet the team and talk through your child’s needs.</p></article>
 <article class="program"><span class="tile" aria-hidden="true">▲</span><h3>Enrichment</h3><p>Explore activities beyond playschool, including Taekwondo. Ask which classes are currently open, what ages they serve and how to join.</p></article>
 </section>
 <section class="learning" aria-labelledby="learning-title"><div class="wrap split">
 <div><p class="label">Inside the playschool</p><h2 id="learning-title">Learning through play.</h2></div>
-<ul><li>English, Mandarin, reading, math and science</li><li>Arts and crafts, music and movement</li><li>Fine and gross motor skills</li><li>Social skills, independence and everyday routines</li></ul>
+<ul><li><strong>Words, numbers and discoveries</strong><p>English, Mandarin, reading, math and science introduce children to new ways of communicating and understanding the world around them.</p></li><li><strong>Creativity in motion</strong><p>Arts and crafts, music and movement give children ways to experiment with color, rhythm and self-expression.</p></li><li><strong>Little hands, growing skills</strong><p>Fine and gross motor activities offer opportunities to practice coordination, control and movement.</p></li><li><strong>Learning together</strong><p>Shared activities and everyday routines create opportunities to practice taking turns, listening and doing things independently.</p></li></ul>
 </div></section>
 <section class="updates" id="updates" aria-labelledby="updates-title"><div class="wrap split">
 <div><p class="label">Facebook updates</p><h2 id="updates-title">See what’s happening.</h2><p>Follow Growing ToTs on Facebook for recent posts and announcements. If the feed doesn’t load in your browser, open the page directly.</p>
 <a class="button" href="https://www.facebook.com/profile.php?id=61553584169034" target="_blank" rel="noopener">Open Facebook page</a></div>
-<iframe class="embed facebook-panel" title="Growing ToTs Facebook timeline" width="340" height="480" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61553584169034&amp;tabs=timeline&amp;width=340&amp;height=480&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false"></iframe>
+<div class="facebook-shell"><iframe class="embed facebook-panel" title="Growing ToTs Facebook timeline" width="340" height="480" loading="lazy" src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fprofile.php%3Fid%3D61553584169034&amp;tabs=timeline&amp;width=340&amp;height=480&amp;small_header=true&amp;adapt_container_width=true&amp;hide_cover=false&amp;show_facepile=false"></iframe></div>
 </div></section>
 <section class="visit" id="visit" aria-labelledby="visit-title"><div class="wrap split">
 <div><p class="label">Visit the center</p><h2 id="visit-title">Come meet the team.</h2>
@@ -112,6 +119,22 @@ footer .wrap{padding-bottom:78px}
 </main>
 <a class="button floating-contact" href="#enquiry">Contact us</a>
 <script>
+const facebookFrame = document.querySelector('.facebook-panel');
+const facebookShell = document.querySelector('.facebook-shell');
+let facebookResizeTimer;
+function fitFacebook() {
+  const width = Math.max(180, Math.min(500, Math.floor(facebookShell.clientWidth)));
+  const url = new URL(facebookFrame.src);
+  if (url.searchParams.get('width') === String(width)) return;
+  url.searchParams.set('width', String(width));
+  facebookFrame.width = width;
+  facebookFrame.src = url.toString();
+}
+fitFacebook();
+new ResizeObserver(() => {
+  clearTimeout(facebookResizeTimer);
+  facebookResizeTimer = setTimeout(fitFacebook, 250);
+}).observe(facebookShell);
 const motionButton = document.querySelector('.motion-toggle');
 const heroMedia = document.querySelector('#hero-media');
 motionButton.hidden = false;
